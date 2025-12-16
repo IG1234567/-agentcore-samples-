@@ -103,7 +103,8 @@ async def generate_token(request: TokenRequest):
 
                             # Set long timeout for AgentCore (can run for hours)
                             config = Config(
-                                read_timeout=28800, connect_timeout=10  # 8 hours
+                                read_timeout=28800,
+                                connect_timeout=10,  # 8 hours
                             )
                             client = boto3.client(
                                 "bedrock-agentcore",

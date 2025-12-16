@@ -209,7 +209,7 @@ Return only valid JSON without any markdown formatting or additional text."""
             pdf.cell(
                 0,
                 6,
-                f"Duration: {int(transcript_data['duration_seconds']//60)} minutes",
+                f"Duration: {int(transcript_data['duration_seconds'] // 60)} minutes",
                 0,
                 1,
             )

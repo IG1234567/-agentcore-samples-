@@ -147,7 +147,7 @@ def load_interview_questions():
 def get_interview_instructions(principles_list):
     """Generate interview instructions with loaded principles"""
     principles_names = "\n".join(
-        [f"{i+1}. {p['name']}" for i, p in enumerate(principles_list)]
+        [f"{i + 1}. {p['name']}" for i, p in enumerate(principles_list)]
     )
 
     return f"""You are Lexis, an AI Interview agent from Amazon. 
