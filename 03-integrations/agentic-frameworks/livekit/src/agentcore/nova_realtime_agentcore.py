@@ -64,7 +64,8 @@ def fetch_gateway_token():
         response = requests.post(
             GATEWAY_CONFIG['token_url'],
             data=f"grant_type=client_credentials&client_id={GATEWAY_CONFIG['client_id']}&client_secret={GATEWAY_CONFIG['client_secret']}&scope={GATEWAY_CONFIG['scope']}",
-            headers={'Content-Type': 'application/x-www-form-urlencoded'}
+            headers={'Content-Type': 'application/x-www-form-urlencoded'},
+            timeout=30
         )
         result = response.json()
         return result.get('access_token')
@@ -97,7 +98,7 @@ def invoke_gateway_tool(tool_name, arguments):
         }
     }
     
-    response = requests.post(GATEWAY_CONFIG['gateway_url'], headers=headers, json=payload)
+    response = requests.post(GATEWAY_CONFIG['gateway_url'], headers=headers, json=payload, timeout=30)
     return response.json()
 
 def load_interview_questions():
