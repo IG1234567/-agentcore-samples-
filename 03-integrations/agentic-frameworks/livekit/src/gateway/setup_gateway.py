@@ -47,7 +47,7 @@ try:
     role = iam_client.get_role(RoleName=role_name)
     role_arn = role['Role']['Arn']
     print(f"✓ Using existing role: {role_arn}")
-except:
+except Exception:
     role = iam_client.create_role(
         RoleName=role_name,
         AssumeRolePolicyDocument=json.dumps({
@@ -133,6 +133,6 @@ print("\n" + "="*60)
 print("✅ Gateway setup complete!")
 print(f"Gateway ID: {gateway_id}")
 print(f"Gateway ARN: {gateway_arn}")
-print(f"Tool Name: evaluate_interview")
+print("Tool Name: evaluate_interview")
 print("\nConfiguration saved to: gateway_config.json")
 print("="*60)

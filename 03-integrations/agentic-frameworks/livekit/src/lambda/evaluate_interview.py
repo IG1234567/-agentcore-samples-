@@ -154,7 +154,7 @@ Return only valid JSON without any markdown formatting or additional text."""
             eval_text = evaluation_text.replace('```json', '').replace('```', '').strip()
             try:
                 evaluation_data = json.loads(eval_text)
-            except:
+            except Exception:
                 evaluation_data = {'error': 'Could not parse evaluation', 'raw_text': eval_text}
             
             pdf = FPDF()

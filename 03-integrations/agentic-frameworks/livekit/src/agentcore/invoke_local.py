@@ -2,7 +2,6 @@
 Invoke local AgentCore server with LiveKit room
 """
 import os
-import json
 import asyncio
 from livekit import api
 from dotenv import load_dotenv
@@ -50,7 +49,7 @@ async def invoke_agentcore():
     print("=" * 60)
     print(f"Room: {room_name}")
     print(f"LiveKit URL: {livekit_url}")
-    print(f"Agent will join room and wait for participants...")
+    print("Agent will join room and wait for participants...")
     print("\nIMPORTANT: Run 'python generate_participant_token.py' to get token")
     print("=" * 60)
     

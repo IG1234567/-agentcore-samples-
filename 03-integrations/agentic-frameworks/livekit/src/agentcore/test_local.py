@@ -1,7 +1,6 @@
 """
 Local test script for Interview AgentCore
 """
-import json
 from nova_realtime_agentcore import invoke
 
 class MockContext:

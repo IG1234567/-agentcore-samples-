@@ -9,12 +9,13 @@ from dotenv import load_dotenv
 from bedrock_agentcore import BedrockAgentCoreApp
 from bedrock_agentcore.memory.session import MemorySessionManager
 from bedrock_agentcore.memory.constants import ConversationalMessage, MessageRole
-from livekit import agents, rtc
-from livekit.agents import AgentSession, Agent, AutoSubscribe, llm, RoomInputOptions, RoomOutputOptions
+from livekit import rtc
+from livekit.agents import AgentSession, Agent, llm, RoomInputOptions, RoomOutputOptions
 from livekit.plugins import aws
 import boto3
-from chat_history import ChatHistory
+import random
 import requests
+from chat_history import ChatHistory
 
 load_dotenv()
 app = BedrockAgentCoreApp()
@@ -99,8 +100,6 @@ def invoke_gateway_tool(tool_name, arguments):
     response = requests.post(GATEWAY_CONFIG['gateway_url'], headers=headers, json=payload)
     return response.json()
 
-import random
-
 def load_interview_questions():
     """Load and randomly select interview questions for each session"""
     # Try multiple paths for local vs container
@@ -181,7 +180,7 @@ async def invoke(payload, context):
     try:
         # Connect to LiveKit room
         await room.connect(room_url, room_token)
-        print(f"Agent connected to room, waiting for participants...")
+        print("Agent connected to room, waiting for participants...")
         
         # Wait for a participant to join
         participant_future = asyncio.Future()
@@ -382,7 +381,7 @@ async def invoke(payload, context):
                 memory_session.add_turns(
                     messages=[ConversationalMessage(end_metadata, MessageRole.ASSISTANT)]
                 )
-                print(f"Memory session updated with end metadata")
+                print("Memory session updated with end metadata")
             except Exception as e:
                 print(f"Failed to update memory with end metadata: {e}")
         

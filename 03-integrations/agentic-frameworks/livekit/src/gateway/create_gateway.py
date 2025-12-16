@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import boto3
-import json
+import time
 
 client = boto3.client('bedrock-agent', region_name='us-east-1')
 
@@ -17,7 +17,6 @@ agent_id = response['agent']['agentId']
 print(f"Gateway created: {agent_id}")
 
 # Wait for agent to be ready
-import time
 print("Waiting for agent to be ready...")
 for i in range(30):
     agent_status = client.get_agent(agentId=agent_id)['agent']['agentStatus']

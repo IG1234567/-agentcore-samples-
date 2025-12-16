@@ -106,7 +106,7 @@ async def generate_token(request: TokenRequest):
                                     # Store session ID for this room
                             transcript_store[room_name] = {'session_id': session_id}
                             print(f"Invoking AgentCore for room: {room_name}")
-                            response = client.invoke_agent_runtime(
+                            client.invoke_agent_runtime(
                                 agentRuntimeArn=agent_arn,
                                 runtimeSessionId=session_id,
                                 payload=json.dumps(payload).encode('utf-8')
@@ -118,7 +118,7 @@ async def generate_token(request: TokenRequest):
                     # Start invocation in background thread
                     thread = threading.Thread(target=invoke_agentcore, daemon=True)
                     thread.start()
-                    print(f"AgentCore invocation started in background")
+                    print("AgentCore invocation started in background")
                 except Exception as e:
                     print(f"AgentCore invocation error: {e}")
                     import traceback
@@ -174,7 +174,7 @@ async def get_feedback(session_id: str):
         bucket = os.getenv('TRANSCRIPT_S3_BUCKET', 'ai-interview-transcripts-458818293319')
         
         # Look for PDF file with session_id (format: {name}_{session_id}_feedback.pdf)
-        response = s3_client.list_objects_v2(Bucket=bucket, Prefix=f"feedback/")
+        response = s3_client.list_objects_v2(Bucket=bucket, Prefix="feedback/")
         
         if 'Contents' not in response:
             raise HTTPException(status_code=404, detail="Feedback not ready yet. Please wait a moment.")
