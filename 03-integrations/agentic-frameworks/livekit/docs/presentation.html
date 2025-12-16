@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Agent - Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            background: white;
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 60px;
+            display: none;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        .slide h1 {
+            color: #667eea;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .slide h2 {
+            color: #764ba2;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            margin-top: 30px;
+        }
+
+        .slide h3 {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .slide p, .slide li {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        .slide ul {
+            margin-left: 40px;
+        }
+
+        .slide pre {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-size: 1rem;
+            margin: 20px 0;
+        }
+
+        .slide table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .slide th, .slide td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .slide th {
+            background: #667eea;
+            color: white;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .controls button {
+            background: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .controls button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            color: #999;
+            font-size: 1rem;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .demo-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .demo-link:hover {
+            text-decoration: underline;
+        }
+
+        .checkmark {
+            color: #28a745;
+        }
+
+        .crossmark {
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Slide 1 -->
+        <div class="slide active">
+            <h1>AI Interview Agent</h1>
+            <h2>Automated Behavioral Interviews with Voice AI</h2>
+            <div style="flex: 1; display: flex; align-items: center; justify-content: center;">
+                <div style="text-align: center;">
+                    <p style="font-size: 1.5rem; color: #667eea; margin-bottom: 30px;">
+                        Real-time voice interviews powered by Amazon Bedrock Nova Sonic
+                    </p>
+                    <p style="font-size: 1.2rem; color: #666;">
+                        Built with LiveKit • AWS AgentCore • React
+                    </p>
+                </div>
+            </div>
+            <div class="slide-number">1 / 22</div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+            <h2>Problem Statement</h2>
+            <h3>Traditional Interviews Are Time-Consuming</h3>
+            <ul>
+                <li>Manual scheduling and coordination</li>
+                <li>Interviewer availability constraints</li>
+                <li>Inconsistent question quality</li>
+                <li>No 24/7 availability</li>
+                <li>High cost per interview</li>
+            </ul>
+            <h3 style="margin-top: 50px; color: #28a745;">Solution: AI-Powered Voice Interview Agent</h3>
+            <div class="slide-number">2 / 22</div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+            <h2>What We Built</h2>
+            <h3>Real-Time Voice Interview System</h3>
+            <p>An AI agent that conducts behavioral interviews using:</p>
+            <ul>
+                <li>Natural voice conversation (not chatbot)</li>
+                <li>Amazon Leadership Principles framework</li>
+                <li>Intelligent follow-up questions</li>
+                <li>Automated session management</li>
+            </ul>
+            <p style="margin-top: 40px; font-size: 1.3rem;">
+                <strong>Demo:</strong> <a href="https://54.215.27.178:8443" class="demo-link" target="_blank">https://54.215.27.178:8443</a>
+            </p>
+            <div class="slide-number">3 / 22</div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide">
+            <h2>Technology Stack</h2>
+            <h3>Core Technologies:</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px;">
+                <div>
+                    <h4 style="color: #667eea;">1. Amazon Bedrock Nova Sonic</h4>
+                    <ul>
+                        <li>Real-time voice AI (speech-to-speech)</li>
+                        <li>No separate STT/TTS needed</li>
+                        <li>Low latency (~200ms)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: #667eea;">2. LiveKit</h4>
+                    <ul>
+                        <li>Real-time audio streaming</li>
+                        <li>WebRTC-based communication</li>
+                        <li>Scalable infrastructure</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="margin-top: 30px;">
+                <h4 style="color: #667eea;">3. AWS Bedrock AgentCore</h4>
+                <ul>
+                    <li>Serverless agent deployment</li>
+                    <li>Auto-scaling</li>
+                    <li>Pay-per-use pricing</li>
+                </ul>
+            </div>
+            <div class="slide-number">4 / 22</div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="slide">
+            <h2>Architecture Overview</h2>
+            <div style="display: flex; justify-content: center; align-items: center; margin-top: 20px;">
+                <svg width="1000" height="500" viewBox="0 0 1000 500" style="background: #f8f9fa; border-radius: 10px;">
+                    <!-- Candidate Browser -->
+                    <rect x="50" y="200" width="120" height="80" fill="#4A90E2" rx="5"/>
+                    <text x="110" y="235" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Candidate</text>
+                    <text x="110" y="255" text-anchor="middle" fill="white" font-size="12">Browser</text>
+                    
+                    <!-- Arrow to Nginx -->
+                    <line x1="170" y1="240" x2="230" y2="240" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <text x="200" y="230" text-anchor="middle" fill="#FF6B35" font-size="11" font-weight="bold">HTTPS</text>
+                    <text x="200" y="260" text-anchor="middle" fill="#666" font-size="10">:8443</text>
+                    
+                    <!-- Nginx -->
+                    <rect x="230" y="200" width="120" height="80" fill="#009639" rx="5"/>
+                    <text x="290" y="235" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Nginx</text>
+                    <text x="290" y="255" text-anchor="middle" fill="white" font-size="11">SSL/TLS</text>
+                    
+                    <!-- Arrow to React UI -->
+                    <line x1="350" y1="240" x2="410" y2="240" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    
+                    <!-- React UI Box -->
+                    <rect x="410" y="150" width="140" height="180" fill="#61DAFB" rx="5" opacity="0.2"/>
+                    <text x="480" y="140" text-anchor="middle" fill="#333" font-size="12" font-weight="bold">EC2 Instance</text>
+                    
+                    <!-- React UI -->
+                    <rect x="420" y="170" width="120" height="60" fill="#61DAFB" rx="5"/>
+                    <text x="480" y="195" text-anchor="middle" fill="#333" font-size="13" font-weight="bold">React UI</text>
+                    <text x="480" y="215" text-anchor="middle" fill="#333" font-size="10">:3000</text>
+                    
+                    <!-- Token API -->
+                    <rect x="420" y="250" width="120" height="60" fill="#009688" rx="5"/>
+                    <text x="480" y="275" text-anchor="middle" fill="white" font-size="13" font-weight="bold">Token API</text>
+                    <text x="480" y="295" text-anchor="middle" fill="white" font-size="10">:8001</text>
+                    
+                    <!-- Arrow to LiveKit -->
+                    <line x1="540" y1="240" x2="600" y2="240" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <text x="570" y="230" text-anchor="middle" fill="#FF6B35" font-size="11" font-weight="bold">WebSocket</text>
+                    
+                    <!-- LiveKit -->
+                    <rect x="600" y="200" width="120" height="80" fill="#5B4FE9" rx="5"/>
+                    <text x="660" y="230" text-anchor="middle" fill="white" font-size="14" font-weight="bold">LiveKit</text>
+                    <text x="660" y="250" text-anchor="middle" fill="white" font-size="11">Server</text>
+                    <text x="660" y="265" text-anchor="middle" fill="white" font-size="9">Audio Stream</text>
+                    
+                    <!-- Arrow to Voice Agent -->
+                    <line x1="660" y1="280" x2="660" y2="340" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    
+                    <!-- Voice Agent Options Box -->
+                    <rect x="560" y="340" width="200" height="120" fill="#FF9800" rx="5" opacity="0.2"/>
+                    <text x="660" y="365" text-anchor="middle" fill="#333" font-size="12" font-weight="bold">Voice Agent (Choose One)</text>
+                    
+                    <!-- EC2 Agent -->
+                    <rect x="570" y="375" width="80" height="40" fill="#FF9800" rx="5"/>
+                    <text x="610" y="395" text-anchor="middle" fill="white" font-size="11" font-weight="bold">EC2</text>
+                    <text x="610" y="408" text-anchor="middle" fill="white" font-size="9">:8060</text>
+                    
+                    <!-- OR Text -->
+                    <text x="660" y="400" text-anchor="middle" fill="#333" font-size="14" font-weight="bold">OR</text>
+                    
+                    <!-- AgentCore -->
+                    <rect x="670" y="375" width="80" height="40" fill="#FF9800" rx="5"/>
+                    <text x="710" y="395" text-anchor="middle" fill="white" font-size="10" font-weight="bold">AgentCore</text>
+                    <text x="710" y="408" text-anchor="middle" fill="white" font-size="9">Serverless</text>
+                    
+                    <!-- Arrow to Bedrock -->
+                    <line x1="760" y1="395" x2="820" y2="395" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    
+                    <!-- AWS Bedrock Box -->
+                    <rect x="820" y="340" width="140" height="120" fill="#232F3E" rx="5"/>
+                    <text x="890" y="365" text-anchor="middle" fill="#FF9900" font-size="13" font-weight="bold">AWS Bedrock</text>
+                    
+                    <!-- Nova Sonic -->
+                    <rect x="835" y="380" width="110" height="60" fill="#FF9900" rx="5"/>
+                    <text x="890" y="405" text-anchor="middle" fill="#232F3E" font-size="12" font-weight="bold">Nova Sonic</text>
+                    <text x="890" y="420" text-anchor="middle" fill="#232F3E" font-size="10">Voice AI</text>
+                    <text x="890" y="433" text-anchor="middle" fill="#232F3E" font-size="9">Speech-to-Speech</text>
+                    
+                    <!-- Arrow marker definition -->
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                            <polygon points="0 0, 10 3, 0 6" fill="#333" />
+                        </marker>
+                    </defs>
+                    
+                    <!-- Legend -->
+                    <text x="50" y="30" fill="#667eea" font-size="16" font-weight="bold">Data Flow:</text>
+                    <text x="50" y="55" fill="#666" font-size="12">1. Candidate connects via HTTPS</text>
+                    <text x="50" y="75" fill="#666" font-size="12">2. Nginx routes to React UI + Token API</text>
+                    <text x="50" y="95" fill="#666" font-size="12">3. WebSocket connection to LiveKit</text>
+                    <text x="50" y="115" fill="#666" font-size="12">4. Voice Agent (EC2 or AgentCore) processes audio</text>
+                    <text x="50" y="135" fill="#666" font-size="12">5. Nova Sonic provides real-time voice AI</text>
+                </svg>
+            </div>
+            <div class="slide-number">5 / 22</div>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="slide">
+            <h2>Deployment: AWS AgentCore</h2>
+            <div style="margin-top: 30px;">
+                <h3>Serverless Voice Agent</h3>
+                <ul>
+                    <li><span class="checkmark">✅</span> Auto-scaling - handles concurrent interviews</li>
+                    <li><span class="checkmark">✅</span> Pay-per-use - only pay when interviewing</li>
+                    <li><span class="checkmark">✅</span> No server management - fully managed</li>
+                    <li><span class="checkmark">✅</span> Built-in memory - AgentCore Memory for transcripts</li>
+                    <li><span class="checkmark">✅</span> Lambda integration - automatic evaluation</li>
+                </ul>
+                <h3 style="margin-top: 40px;">UI Services (Docker on EC2)</h3>
+                <ul>
+                    <li>React UI - Candidate interface</li>
+                    <li>Token API - LiveKit token generation</li>
+                    <li>Nginx - HTTPS proxy</li>
+                </ul>
+            </div>
+            <p style="margin-top: 40px; text-align: center; font-size: 1.4rem; color: #667eea;"><strong>Production-ready serverless architecture!</strong></p>
+            <div class="slide-number">6 / 22</div>
+        </div>
+
+        <!-- Slide 7 -->
+        <div class="slide">
+            <h2>Interview Flow</h2>
+            <h3>Structured 4-Principle Interview</h3>
+            <ol style="font-size: 1.2rem; line-height: 2;">
+                <li><strong>Introduction</strong> - AI introduces itself as "Lexis"</li>
+                <li><strong>Candidate Introduction</strong> - Name and background</li>
+                <li><strong>4 Leadership Principles</strong> (Randomly selected from JSON)
+                    <ul style="margin-left: 40px; margin-top: 10px;">
+                        <li>Customer Obsession (10 questions)</li>
+                        <li>Ownership (6 questions)</li>
+                        <li>Bias for Action (9 questions)</li>
+                        <li>Deliver Results (8 questions)</li>
+                    </ul>
+                </li>
+                <li><strong>3 Questions per Principle</strong> - 1 main + 2 follow-ups, ONE at a time</li>
+                <li><strong>Evaluation</strong> - Lambda + Claude Sonnet generates PDF report</li>
+                <li><strong>Completion</strong> - Candidate views professional PDF feedback</li>
+            </ol>
+            <div class="slide-number">7 / 22</div>
+        </div>
+
+        <!-- Slide 8 -->
+        <div class="slide">
+            <h2>Key Features</h2>
+            <h3>Smart Conversation Management</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px;">
+                <div>
+                    <h4><span class="checkmark">✅</span> Natural Voice Interaction</h4>
+                    <ul>
+                        <li>Real-time speech-to-speech</li>
+                        <li>No typing required</li>
+                        <li>Natural conversation flow</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4><span class="checkmark">✅</span> Intelligent Sequencing</h4>
+                    <ul>
+                        <li>ONE question at a time</li>
+                        <li>Waits for complete answer</li>
+                        <li>Context-aware follow-ups</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4><span class="checkmark">✅</span> Session Management</h4>
+                    <ul>
+                        <li>Real-time transcript capture</li>
+                        <li>S3 + AgentCore Memory storage</li>
+                        <li>Automatic Lambda evaluation</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4><span class="checkmark">✅</span> Secure Access</h4>
+                    <ul>
+                        <li>HTTPS only</li>
+                        <li>Token-based auth</li>
+                        <li>Encrypted audio streams</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-number">8 / 22</div>
+        </div>
+
+        <!-- Slide 9 -->
+        <div class="slide">
+            <h2>System Components</h2>
+            <h3>Microservices Architecture</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Technology</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>AgentCore Runtime</strong></td>
+                        <td>Python + LiveKit + Nova Sonic</td>
+                        <td>Serverless interview agent</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lambda Function</strong></td>
+                        <td>Python + Claude Sonnet + fpdf2</td>
+                        <td>Interview evaluation & PDF generation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Token API</strong></td>
+                        <td>FastAPI</td>
+                        <td>LiveKit tokens + AgentCore invocation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Interview UI</strong></td>
+                        <td>React</td>
+                        <td>Candidate interface with video panels</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nginx</strong></td>
+                        <td>Nginx</td>
+                        <td>HTTPS proxy (port 8443)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>S3</strong></td>
+                        <td>Amazon S3</td>
+                        <td>Transcripts & PDF storage</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 20px; text-align: center;"><strong>All containerized with Docker</strong></p>
+            <div class="slide-number">9 / 22</div>
+        </div>
+
+        <!-- Slide 10 -->
+        <div class="slide">
+            <h2>Deployment Architecture</h2>
+            <h3>Current Setup</h3>
+            <pre>
+EC2 Instance (t3.medium)
+├── Docker Containers
+│   ├── token-api (Port 8001)
+│   ├── interview-ui (Port 3000)
+│   └── nginx (Port 8443) ← Public HTTPS
+├── LiveKit Cloud (SaaS)
+├── AWS Bedrock AgentCore (Serverless)
+│   └── Nova Sonic (Voice AI)
+├── AWS Lambda (Serverless)
+│   └── Claude Sonnet 4.5 (Evaluation)
+└── Amazon S3 (Storage)
+    ├── Transcripts
+    └── PDF Reports
+            </pre>
+            <p style="margin-top: 30px; font-size: 1.3rem; text-align: center;">
+                <span class="highlight">Single Port Exposed: 8443 (HTTPS)</span>
+            </p>
+            <div class="slide-number">10 / 22</div>
+        </div>
+
+        <!-- Slide 11 -->
+        <div class="slide">
+            <h2>Cost Analysis</h2>
+            <h3>Per Interview (30 minutes)</h3>
+            <table style="margin-top: 20px;">
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Usage</th>
+                        <th>Cost</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>AgentCore Runtime</td>
+                        <td>30 min</td>
+                        <td>$0.10</td>
+                    </tr>
+                    <tr>
+                        <td>Nova Sonic</td>
+                        <td>30 min audio</td>
+                        <td>$0.45</td>
+                    </tr>
+                    <tr>
+                        <td>Claude Sonnet</td>
+                        <td>~5K tokens</td>
+                        <td>$0.02</td>
+                    </tr>
+                    <tr>
+                        <td>Lambda</td>
+                        <td>1 execution</td>
+                        <td>$0.001</td>
+                    </tr>
+                    <tr>
+                        <td>S3 Storage</td>
+                        <td>2 MB</td>
+                        <td>&lt;$0.001</td>
+                    </tr>
+                    <tr style="background: #f0f0f0; font-weight: bold;">
+                        <td colspan="2">Total per Interview</td>
+                        <td>~$0.57</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 30px; text-align: center; font-size: 1.3rem;">
+                <strong>Monthly (100 interviews):</strong> ~$57/month + EC2 ($30) = <span style="color: #667eea;">$87/month</span>
+            </p>
+            <div class="slide-number">11 / 22</div>
+        </div>
+
+        <!-- Slide 12 -->
+        <div class="slide">
+            <h2>Use Cases</h2>
+            <h3>Where This Can Be Applied:</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px;">
+                <div>
+                    <h4 style="color: #667eea;">1. Recruitment</h4>
+                    <ul>
+                        <li>Initial screening interviews</li>
+                        <li>Behavioral assessments</li>
+                        <li>24/7 availability</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: #667eea;">2. Training</h4>
+                    <ul>
+                        <li>Interview practice</li>
+                        <li>Leadership development</li>
+                        <li>Feedback generation</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: #667eea;">3. Research</h4>
+                    <ul>
+                        <li>Conversational AI studies</li>
+                        <li>Voice interaction patterns</li>
+                        <li>Interview effectiveness</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: #667eea;">4. Customer Service</h4>
+                    <ul>
+                        <li>Automated support interviews</li>
+                        <li>Feedback collection</li>
+                        <li>Quality assessments</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-number">12 / 22</div>
+        </div>
+
+        <!-- Slide 13 -->
+        <div class="slide">
+            <h2>Technical Achievements</h2>
+            <h3>What We Accomplished:</h3>
+            <div style="margin-top: 30px;">
+                <p><span class="checkmark">✅</span> <strong>Real-time Voice AI</strong></p>
+                <ul style="margin-left: 40px; margin-bottom: 20px;">
+                    <li>Integrated Nova Sonic (cutting-edge)</li>
+                    <li>Sub-second latency</li>
+                    <li>Natural conversation flow</li>
+                </ul>
+
+                <p><span class="checkmark">✅</span> <strong>Production-Ready</strong></p>
+                <ul style="margin-left: 40px; margin-bottom: 20px;">
+                    <li>Docker containerization</li>
+                    <li>HTTPS security</li>
+                    <li>Error handling & recovery</li>
+                </ul>
+
+                <p><span class="checkmark">✅</span> <strong>Dual Deployment</strong></p>
+                <ul style="margin-left: 40px; margin-bottom: 20px;">
+                    <li>EC2 for development</li>
+                    <li>AgentCore for production</li>
+                    <li>Seamless switching</li>
+                </ul>
+
+                <p><span class="checkmark">✅</span> <strong>Scalable Architecture</strong></p>
+                <ul style="margin-left: 40px;">
+                    <li>Microservices design</li>
+                    <li>Stateless components</li>
+                    <li>Cloud-native</li>
+                </ul>
+            </div>
+            <div class="slide-number">13 / 22</div>
+        </div>
+
+        <!-- Slide 14 -->
+        <div class="slide">
+            <h2>Lessons Learned</h2>
+            <h3>Key Insights:</h3>
+            <div style="margin-top: 30px;">
+                <h4 style="color: #667eea;">1. Nova Sonic is Powerful but New</h4>
+                <ul>
+                    <li>Limited documentation</li>
+                    <li>8-minute timeout requires workarounds</li>
+                    <li>No transcript access (yet)</li>
+                </ul>
+
+                <h4 style="color: #667eea; margin-top: 30px;">2. LiveKit is Excellent</h4>
+                <ul>
+                    <li>Great agent framework</li>
+                    <li>Solid documentation</li>
+                    <li>Active community</li>
+                </ul>
+
+                <h4 style="color: #667eea; margin-top: 30px;">3. AgentCore is Game-Changing</h4>
+                <ul>
+                    <li>Serverless AI agents</li>
+                    <li>Easy deployment</li>
+                    <li>Cost-effective at scale</li>
+                </ul>
+
+                <h4 style="color: #667eea; margin-top: 30px;">4. Voice AI is Different</h4>
+                <ul>
+                    <li>Not just STT + LLM + TTS</li>
+                    <li>Latency matters</li>
+                    <li>Natural flow is hard</li>
+                </ul>
+            </div>
+            <div class="slide-number">14 / 22</div>
+        </div>
+
+        <!-- Slide 15 -->
+        <div class="slide">
+            <h2>Thank You!</h2>
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <h3 style="color: #667eea; margin-bottom: 30px;">AI Interview Agent</h3>
+                <p style="font-size: 1.3rem; margin-bottom: 20px;">Automating Behavioral Interviews with Voice AI</p>
+                
+                <div style="margin-top: 40px; text-align: center;">
+                    <p style="font-size: 1.2rem; margin-bottom: 15px;"><strong>Built with:</strong></p>
+                    <p>Amazon Bedrock Nova Sonic • LiveKit • AWS AgentCore • React + Docker</p>
+                </div>
+
+                <div style="margin-top: 50px; text-align: center;">
+                    <p style="font-size: 1.3rem; color: #667eea;"><strong>Key Takeaway:</strong></p>
+                    <p style="font-size: 1.2rem; margin-top: 10px;">Voice AI is ready for production use cases.</p>
+                    <p style="font-size: 1.2rem;">The future of interviews is conversational AI.</p>
+                </div>
+
+                <div style="margin-top: 50px;">
+                    <p style="font-size: 1.1rem;"><strong>Demo:</strong> <a href="https://54.215.27.178:8443" class="demo-link" target="_blank">https://54.215.27.178:8443</a></p>
+                </div>
+            </div>
+            <div class="slide-number">15 / 22</div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button onclick="previousSlide()">← Previous</button>
+        <button onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                previousSlide();
+            }
+        });
+    </script>
+</body>
+</html>
