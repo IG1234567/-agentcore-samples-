@@ -248,17 +248,5 @@ cdk.out/
 .bedrock_agentcore.yaml
 .vscode/
 
-node_modules
-
-# Test downloads - not for version control
-Test-Downloads/
-
-### Docker ###
-.dockerignore
-01-tutorials/03-AgentCore-identity/07-Outbound_Auth_3LO_ECS_Fargate/backend/runtime/requirements.txt
-01-tutorials/03-AgentCore-identity/07-Outbound_Auth_3LO_ECS_Fargate/backend/session_binding/requirements.txt
-01-tutorials/03-AgentCore-identity/07-Outbound_Auth_3LO_ECS_Fargate/cdk.context.json
-
-### Claude Code Assistant ###
-.claude/
-CLAUDE.md
+### LiveKit test files ###
+check_livekit.py
